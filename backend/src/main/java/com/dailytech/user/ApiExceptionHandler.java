@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
 public class ApiExceptionHandler {
+
     @ExceptionHandler(EmailAlreadyRegisteredException.class)
     ProblemDetail handleDuplicateEmail(EmailAlreadyRegisteredException exception) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
@@ -19,7 +20,8 @@ public class ApiExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     ProblemDetail handleInvalidRequest(MethodArgumentNotValidException exception) {
         String detail = exception.getBindingResult().getFieldErrors().stream()
-                .map(error -> error.getField() + ": " + error.getDefaultMessage()).findFirst()
+                .map(error -> error.getField() + ": " + error.getDefaultMessage())
+                .findFirst()
                 .orElse("Please check your input.");
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, detail);
         problem.setTitle("Invalid request");
@@ -28,7 +30,10 @@ public class ApiExceptionHandler {
 
     @ExceptionHandler(AuthenticationException.class)
     ProblemDetail handleAuthenticationFailure(AuthenticationException exception) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, "Email or password is incorrect.");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(
+                HttpStatus.UNAUTHORIZED,
+                "Email or password is incorrect."
+        );
         problem.setTitle("Sign-in failed");
         return problem;
     }

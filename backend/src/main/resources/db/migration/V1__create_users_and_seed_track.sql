@@ -15,5 +15,8 @@ CREATE TABLE track (
 );
 
 INSERT INTO track (slug, name, description)
-VALUES ('software-engineering', 'Software Engineering',
-        'Build strong foundations in programming, design, testing, and maintainable software.');
+VALUES (
+    'software-engineering',
+    'Software Engineering',
+    'Build strong foundations in programming, design, testing, and maintainable software.'
+);

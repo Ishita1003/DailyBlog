@@ -1,12 +1,17 @@
+# Java / Maven
 backend/target/
-backend/mvnw*
-backend/.mvn/
+*.class
+
+# Node / Vite
 frontend/node_modules/
 frontend/dist/
 frontend/coverage/
+
+# Local secrets and environment
 .env
 .env.local
+
+# IDE and OS
 .DS_Store
 .idea/
 .vscode/
-*.class

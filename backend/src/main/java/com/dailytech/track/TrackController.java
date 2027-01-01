@@ -10,13 +10,18 @@ import java.util.List;
 @RequestMapping("/api/tracks")
 public class TrackController {
     private final TrackRepository tracks;
-    public TrackController(TrackRepository tracks) { this.tracks = tracks; }
+
+    public TrackController(TrackRepository tracks) {
+        this.tracks = tracks;
+    }
 
     @GetMapping
     public List<TrackResponse> listTracks() {
         return tracks.findAllByActiveTrueOrderByNameAsc().stream()
-                .map(track -> new TrackResponse(track.getSlug(), track.getName(), track.getDescription())).toList();
+                .map(track -> new TrackResponse(track.getSlug(), track.getName(), track.getDescription()))
+                .toList();
     }
 
-    public record TrackResponse(String slug, String name, String description) { }
+    public record TrackResponse(String slug, String name, String description) {
+    }
 }

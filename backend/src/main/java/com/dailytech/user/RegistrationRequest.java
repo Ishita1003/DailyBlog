@@ -8,4 +8,5 @@ public record RegistrationRequest(
         @NotBlank @Email @Size(max = 320) String email,
         @NotBlank @Size(min = 10, max = 72) String password,
         @NotBlank @Size(max = 80) String displayName
-) { }
+) {
+}

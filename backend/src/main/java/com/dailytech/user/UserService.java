@@ -19,8 +19,14 @@ public class UserService {
     @Transactional
     public UserResponse register(RegistrationRequest request) {
         String email = request.email().trim().toLowerCase(Locale.ROOT);
-        if (users.existsByEmail(email)) throw new EmailAlreadyRegisteredException();
-        AppUser user = users.save(new AppUser(email, passwordEncoder.encode(request.password()), request.displayName().trim()));
+        if (users.existsByEmail(email)) {
+            throw new EmailAlreadyRegisteredException();
+        }
+        AppUser user = users.save(new AppUser(
+                email,
+                passwordEncoder.encode(request.password()),
+                request.displayName().trim()
+        ));
         return UserResponse.from(user);
     }
 }
